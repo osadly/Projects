@@ -1,0 +1,37 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\!!!PERSONAL_DATA\\! Osama\\GitHub\\Projects\\BldWrdsFromChars\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{03B5787A-39AA-44AB-809C-BD7E15DE978F}|BldWrdsFromChars.pyproj|C:\\!!!PERSONAL_DATA\\! Osama\\GitHub\\Projects\\BldWrdsFromChars\\BldWrdsFromChars.py||{8B382828-6202-11D1-8870-0000F87579D2}",
+      "RelativeMoniker": "D:0:0:{03B5787A-39AA-44AB-809C-BD7E15DE978F}|BldWrdsFromChars.pyproj|solutionrelative:BldWrdsFromChars.py||{8B382828-6202-11D1-8870-0000F87579D2}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 0,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "BldWrdsFromChars.py",
+              "DocumentMoniker": "C:\\!!!PERSONAL_DATA\\! Osama\\GitHub\\Projects\\BldWrdsFromChars\\BldWrdsFromChars.py",
+              "RelativeDocumentMoniker": "BldWrdsFromChars.py",
+              "ToolTip": "C:\\!!!PERSONAL_DATA\\! Osama\\GitHub\\Projects\\BldWrdsFromChars\\BldWrdsFromChars.py",
+              "RelativeToolTip": "BldWrdsFromChars.py",
+              "ViewState": "AgIAADMAAAAAAAAAAAAAACYAAAAFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.002457|",
+              "WhenOpened": "2026-12-05T18:12:45.965Z",
+              "EditorCaption": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
