@@ -10,6 +10,7 @@ DEST_BASE_DIR = r"C:\!!!PERSONAL_DATA\! Personal\Family Photos & Videos"
 USERNAME = "osadl"
 TARGET_YEAR = 2022  # <-- change this to the desired year
 
+TEST_PATH_TEMP = r"C:\!!!PERSONAL_DATA\! Osama\!!!!!!!!!Projects (Interesting)\iPhoneBackup_CopyFilesByYear\Test\source"
 # =========================
 # FUNCTIONS
 # =========================
@@ -42,6 +43,55 @@ def get_files_by_file_date(folder_path, target_date: date):
                 matches.append(filename)
     return matches
 
+def get_files_by_modification_month(folder_path, target_year: int, target_month: int):
+    """Get all filenames where the file date (mtime) matches target_year and target_month."""
+    if not os.path.isdir(folder_path):
+        raise NotADirectoryError(f"Folder not found: {folder_path}")
+    
+    matched_files = []
+    
+    for filename in os.listdir(folder_path):
+        file_path = os.path.join(folder_path, filename)
+        
+        if os.path.isfile(file_path):
+            mtime = os.path.getmtime(file_path)
+            file_date = date.fromtimestamp(mtime)
+            
+            if file_date.year == target_year and file_date.month == target_month:
+                matched_files.append(filename)
+    
+    return matched_files
+
+def get_files_by_creation_month(folder_path, target_year: int, target_month: int):
+    """Get all filenames where the file creation date (ctime) matches target_year and target_month.
+    
+    Note: On Windows, ctime = true creation date.
+          On macOS, use st_birthtime for true creation date.
+          On Linux, ctime = metadata-change time (not true creation date).
+    """
+    if not os.path.isdir(folder_path):
+        raise NotADirectoryError(f"Folder not found: {folder_path}")
+
+    matched_files = []
+
+    for filename in os.listdir(folder_path):
+        file_path = os.path.join(folder_path, filename)
+
+        if os.path.isfile(file_path):
+            stat = os.stat(file_path)
+
+            # Use st_birthtime on macOS, otherwise fallback to ctime (Windows)
+            if hasattr(stat, "st_birthtime"):
+                creation_timestamp = stat.st_birthtime       # macOS
+            else:
+                creation_timestamp = stat.st_ctime           # Windows
+
+            file_date = date.fromtimestamp(creation_timestamp)
+
+            if file_date.year == target_year and file_date.month == target_month:
+                matched_files.append(filename)
+
+    return matched_files
 
 def get_files_by_creation_date(folder_path, target_date: date):
     """Get all filenames where the file creation date matches target_date.
@@ -116,8 +166,8 @@ def copy_files_by_creation_year(source_dir, dest_base_dir, username, target_year
 # EXECUTION
 # =========================
 if __name__ == "__main__":
-    TEST = "copy_file"  # <-- change this one value to switch tests
-
+    TEST = "get_files_by_modification_month"  # <-- change this one value to switch tests
+    print(TEST)
     if TEST == "copy_file":
         copy_file(
             r"C:\...\source\file.txt",
@@ -126,7 +176,19 @@ if __name__ == "__main__":
 
     elif TEST == "get_files_by_file_date":
         target = date(2026, 5, 19)
-        print(get_files_by_file_date("/path/to/folder", target))
+        print(get_files_by_file_date(SOURCE_PATH, target))
+
+    elif TEST == "get_files_by_modification_month":
+        # Get all files modified in March 2025
+        files = get_files_by_modification_month(TEST_PATH_TEMP, 2026, 5)
+        print(files)
+        # Or using a date object as input
+        #target = date(2025, 3, 15)
+        #files = get_files_by_modification_month("/path/to/folder", target.year, target.month)
+
+    elif TEST == "get_files_by_creation_month":
+        files = get_files_by_creation_month(TEST_PATH_TEMP, 2026, 5)
+        print(files)
 
     elif TEST == "get_files_by_creation_date":
         target = date(2026, 5, 19)

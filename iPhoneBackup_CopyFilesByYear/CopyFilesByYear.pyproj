@@ -4,7 +4,7 @@
     <SchemaVersion>2.0</SchemaVersion>
     <ProjectGuid>4902e86b-1045-41a0-9daf-58e2c38acae6</ProjectGuid>
     <ProjectHome>.</ProjectHome>
-    <StartupFile>CopyFilesByYear.py</StartupFile>
+    <StartupFile>file_utils.py</StartupFile>
     <SearchPath>
     </SearchPath>
     <WorkingDirectory>.</WorkingDirectory>
